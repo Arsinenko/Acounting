@@ -1,0 +1,2198 @@
+definitions:
+  gen.Counterparty:
+    properties:
+      bankDetails:
+        $ref: '#/definitions/pqtype.NullRawMessage'
+      contactPerson:
+        $ref: '#/definitions/sql.NullString'
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      email:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      inn:
+        $ref: '#/definitions/sql.NullString'
+      kpp:
+        $ref: '#/definitions/sql.NullString'
+      legalAddress:
+        $ref: '#/definitions/sql.NullString'
+      name:
+        type: string
+      phone:
+        $ref: '#/definitions/sql.NullString'
+      type:
+        type: string
+      updatedAt:
+        $ref: '#/definitions/sql.NullTime'
+    type: object
+  gen.Expense:
+    properties:
+      amount:
+        type: string
+      counterpartyID:
+        $ref: '#/definitions/uuid.NullUUID'
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      description:
+        $ref: '#/definitions/sql.NullString'
+      documentRef:
+        $ref: '#/definitions/sql.NullString'
+      expenseDate:
+        type: string
+      expenseType:
+        type: string
+      id:
+        type: string
+      projectID:
+        $ref: '#/definitions/uuid.NullUUID'
+      status:
+        type: string
+      updatedAt:
+        $ref: '#/definitions/sql.NullTime'
+    type: object
+  gen.JournalEntry:
+    properties:
+      amount:
+        type: string
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      createdBy:
+        type: string
+      creditAccount:
+        type: string
+      debitAccount:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      entryDate:
+        type: string
+      id:
+        type: string
+      sourceDocumentID:
+        $ref: '#/definitions/uuid.NullUUID'
+      sourceDocumentType:
+        $ref: '#/definitions/sql.NullString'
+    type: object
+  gen.MaterialExpense:
+    properties:
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      expenseID:
+        type: string
+      id:
+        type: string
+      materialName:
+        type: string
+      quantity:
+        type: string
+      unit:
+        type: string
+      unitPrice:
+        type: string
+    type: object
+  gen.Payment:
+    properties:
+      amount:
+        type: string
+      bankAccount:
+        $ref: '#/definitions/sql.NullString'
+      counterpartyID:
+        $ref: '#/definitions/uuid.NullUUID'
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      description:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      paymentDate:
+        type: string
+      relatedToID:
+        $ref: '#/definitions/uuid.NullUUID'
+      relatedToType:
+        $ref: '#/definitions/sql.NullString'
+      transactionType:
+        type: string
+    type: object
+  gen.PayrollExpense:
+    properties:
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      employeeName:
+        type: string
+      expenseID:
+        type: string
+      hourlyRate:
+        $ref: '#/definitions/sql.NullString'
+      hoursWorked:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      periodEnd:
+        type: string
+      periodStart:
+        type: string
+      position:
+        $ref: '#/definitions/sql.NullString'
+      salaryAmount:
+        type: string
+    type: object
+  gen.Project:
+    properties:
+      budgetAmount:
+        type: string
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      customerID:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      endDate:
+        $ref: '#/definitions/sql.NullTime'
+      estimatedCost:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      name:
+        type: string
+      startDate:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        $ref: '#/definitions/sql.NullTime'
+    type: object
+  gen.ProjectEstimate:
+    properties:
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      details:
+        $ref: '#/definitions/pqtype.NullRawMessage'
+      estimateDate:
+        type: string
+      id:
+        type: string
+      projectID:
+        type: string
+      totalAmount:
+        type: string
+      version:
+        type: string
+    type: object
+  gen.Revenue:
+    properties:
+      amount:
+        type: string
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      customerID:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      invoiceRef:
+        $ref: '#/definitions/sql.NullString'
+      paidAmount:
+        $ref: '#/definitions/sql.NullString'
+      paymentStatus:
+        type: string
+      projectID:
+        type: string
+      revenueDate:
+        type: string
+      revenueType:
+        type: string
+      updatedAt:
+        $ref: '#/definitions/sql.NullTime'
+    type: object
+  gen.UpdateCounterpartyParams:
+    properties:
+      bankDetails:
+        $ref: '#/definitions/pqtype.NullRawMessage'
+      contactPerson:
+        $ref: '#/definitions/sql.NullString'
+      email:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      inn:
+        $ref: '#/definitions/sql.NullString'
+      kpp:
+        $ref: '#/definitions/sql.NullString'
+      legalAddress:
+        $ref: '#/definitions/sql.NullString'
+      name:
+        type: string
+      phone:
+        $ref: '#/definitions/sql.NullString'
+      type:
+        type: string
+    type: object
+  gen.UpdateExpenseParams:
+    properties:
+      amount:
+        type: string
+      counterpartyID:
+        $ref: '#/definitions/uuid.NullUUID'
+      description:
+        $ref: '#/definitions/sql.NullString'
+      documentRef:
+        $ref: '#/definitions/sql.NullString'
+      expenseDate:
+        type: string
+      expenseType:
+        type: string
+      id:
+        type: string
+      projectID:
+        $ref: '#/definitions/uuid.NullUUID'
+      status:
+        type: string
+    type: object
+  gen.UpdateJournalEntryParams:
+    properties:
+      amount:
+        type: string
+      creditAccount:
+        type: string
+      debitAccount:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      entryDate:
+        type: string
+      id:
+        type: string
+      sourceDocumentID:
+        $ref: '#/definitions/uuid.NullUUID'
+      sourceDocumentType:
+        $ref: '#/definitions/sql.NullString'
+    type: object
+  gen.UpdateMaterialExpenseParams:
+    properties:
+      id:
+        type: string
+      materialName:
+        type: string
+      quantity:
+        type: string
+      unit:
+        type: string
+      unitPrice:
+        type: string
+    type: object
+  gen.UpdatePaymentParams:
+    properties:
+      amount:
+        type: string
+      bankAccount:
+        $ref: '#/definitions/sql.NullString'
+      counterpartyID:
+        $ref: '#/definitions/uuid.NullUUID'
+      description:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      paymentDate:
+        type: string
+      relatedToID:
+        $ref: '#/definitions/uuid.NullUUID'
+      relatedToType:
+        $ref: '#/definitions/sql.NullString'
+      transactionType:
+        type: string
+    type: object
+  gen.UpdatePayrollExpenseParams:
+    properties:
+      employeeName:
+        type: string
+      hourlyRate:
+        $ref: '#/definitions/sql.NullString'
+      hoursWorked:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      periodEnd:
+        type: string
+      periodStart:
+        type: string
+      position:
+        $ref: '#/definitions/sql.NullString'
+      salaryAmount:
+        type: string
+    type: object
+  gen.UpdateProjectParams:
+    properties:
+      budgetAmount:
+        type: string
+      customerID:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      endDate:
+        $ref: '#/definitions/sql.NullTime'
+      estimatedCost:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      name:
+        type: string
+      startDate:
+        type: string
+      status:
+        type: string
+    type: object
+  gen.UpdateRevenueParams:
+    properties:
+      amount:
+        type: string
+      customerID:
+        type: string
+      description:
+        $ref: '#/definitions/sql.NullString'
+      id:
+        type: string
+      invoiceRef:
+        $ref: '#/definitions/sql.NullString'
+      paidAmount:
+        $ref: '#/definitions/sql.NullString'
+      paymentStatus:
+        type: string
+      projectID:
+        type: string
+      revenueDate:
+        type: string
+      revenueType:
+        type: string
+    type: object
+  gen.User:
+    properties:
+      createdAt:
+        $ref: '#/definitions/sql.NullTime'
+      email:
+        type: string
+      id:
+        type: string
+      passwordHash:
+        type: string
+      role:
+        type: string
+      updatedAt:
+        $ref: '#/definitions/sql.NullTime'
+      username:
+        type: string
+    type: object
+  handlers.loginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  handlers.registerRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    required:
+    - email
+    - password
+    - role
+    - username
+    type: object
+  pqtype.NullRawMessage:
+    properties:
+      rawMessage:
+        items:
+          format: int32
+          type: integer
+        type: array
+      valid:
+        description: Valid is true if RawMessage is not NULL
+        type: boolean
+    type: object
+  sql.NullString:
+    properties:
+      string:
+        type: string
+      valid:
+        description: Valid is true if String is not NULL
+        type: boolean
+    type: object
+  sql.NullTime:
+    properties:
+      time:
+        type: string
+      valid:
+        description: Valid is true if Time is not NULL
+        type: boolean
+    type: object
+  uuid.NullUUID:
+    properties:
+      uuid:
+        type: string
+      valid:
+        description: Valid is true if UUID is not NULL
+        type: boolean
+    type: object
+info:
+  contact: {}
+paths:
+  /api/counterparties/:
+    get:
+      description: List counterparties with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Name
+        in: query
+        name: name
+        type: string
+      - description: Type
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.Counterparty'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List counterparties
+      tags:
+      - Counterparties
+    post:
+      consumes:
+      - application/json
+      description: Create a new counterparty
+      parameters:
+      - description: Counterparty data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.Counterparty'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create counterparty
+      tags:
+      - Counterparties
+  /api/counterparties/{id}:
+    delete:
+      description: Delete counterparty by ID
+      parameters:
+      - description: Counterparty ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete counterparty
+      tags:
+      - Counterparties
+    get:
+      description: Retrieve counterparty by ID
+      parameters:
+      - description: Counterparty ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Counterparty'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get counterparty by ID
+      tags:
+      - Counterparties
+    put:
+      consumes:
+      - application/json
+      description: Update an existing counterparty
+      parameters:
+      - description: Counterparty ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Counterparty update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateCounterpartyParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Counterparty'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update counterparty
+      tags:
+      - Counterparties
+  /api/expenses/:
+    get:
+      description: List expenses with optional filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: string
+      - description: Counterparty ID
+        in: query
+        name: counterparty_id
+        type: string
+      - description: Expense type
+        in: query
+        name: expense_type
+        type: string
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.Expense'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List expenses
+      tags:
+      - Expenses
+    post:
+      consumes:
+      - application/json
+      description: Create a new expense entry
+      parameters:
+      - description: Expense data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.Expense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create expense
+      tags:
+      - Expenses
+  /api/expenses/{id}:
+    delete:
+      description: Delete an expense by ID
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete expense
+      tags:
+      - Expenses
+    get:
+      description: Retrieve a specific expense by ID
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Expense'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get expense by ID
+      tags:
+      - Expenses
+    put:
+      consumes:
+      - application/json
+      description: Update an existing expense
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Expense update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateExpenseParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Expense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update expense
+      tags:
+      - Expenses
+  /api/expenses/{id}/materials/:
+    get:
+      description: List materials for an expense
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.MaterialExpense'
+            type: array
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get materials
+      tags:
+      - Expenses
+    post:
+      consumes:
+      - application/json
+      description: Add material cost to an expense
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Material data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.MaterialExpense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Add material to expense
+      tags:
+      - Expenses
+  /api/expenses/{id}/materials/{materialId}:
+    delete:
+      description: Delete a material expense
+      parameters:
+      - description: Material ID
+        in: path
+        name: materialId
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete material
+      tags:
+      - Expenses
+    put:
+      consumes:
+      - application/json
+      description: Update a material expense
+      parameters:
+      - description: Material ID
+        in: path
+        name: materialId
+        required: true
+        type: string
+      - description: Material update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateMaterialExpenseParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.MaterialExpense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update material
+      tags:
+      - Expenses
+  /api/expenses/{id}/payrolls/:
+    get:
+      description: List payrolls for an expense
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.PayrollExpense'
+            type: array
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get payrolls
+      tags:
+      - Expenses
+    post:
+      consumes:
+      - application/json
+      description: Add payroll cost to an expense
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Payroll data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.PayrollExpense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Add payroll to expense
+      tags:
+      - Expenses
+  /api/expenses/{id}/payrolls/{payrollId}:
+    delete:
+      description: Delete a payroll expense
+      parameters:
+      - description: Payroll ID
+        in: path
+        name: payrollId
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete payroll
+      tags:
+      - Expenses
+    put:
+      consumes:
+      - application/json
+      description: Update payroll expense
+      parameters:
+      - description: Payroll ID
+        in: path
+        name: payrollId
+        required: true
+        type: string
+      - description: Payroll update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdatePayrollExpenseParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.PayrollExpense'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update payroll
+      tags:
+      - Expenses
+  /api/journal/:
+    get:
+      description: List journal entries with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Debit account
+        in: query
+        name: debit_account
+        type: string
+      - description: Credit account
+        in: query
+        name: credit_account
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.JournalEntry'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List journal entries
+      tags:
+      - Journal
+    post:
+      consumes:
+      - application/json
+      description: Create a new journal entry
+      parameters:
+      - description: Journal entry data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.JournalEntry'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create journal entry
+      tags:
+      - Journal
+  /api/journal/{id}:
+    delete:
+      description: Delete journal entry by ID
+      parameters:
+      - description: Journal ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete journal entry
+      tags:
+      - Journal
+    get:
+      description: Get journal entry by ID
+      parameters:
+      - description: Journal ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.JournalEntry'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get journal entry
+      tags:
+      - Journal
+    put:
+      consumes:
+      - application/json
+      description: Update an existing journal entry
+      parameters:
+      - description: Journal ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update params
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateJournalEntryParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.JournalEntry'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update journal entry
+      tags:
+      - Journal
+  /api/journal/by-source:
+    get:
+      description: Get journal entries by source document
+      parameters:
+      - description: Source document ID
+        in: query
+        name: source_document_id
+        required: true
+        type: string
+      - description: Source document type
+        in: query
+        name: source_document_type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.JournalEntry'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get by source document
+      tags:
+      - Journal
+  /api/me:
+    get:
+      description: Retrieve details of the authenticated user.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Authenticated user details
+          schema:
+            $ref: '#/definitions/gen.User'
+        "400":
+          description: Invalid user ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get current user information
+      tags:
+      - Auth
+  /api/payments/:
+    get:
+      description: List payments with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Transaction type
+        in: query
+        name: transaction_type
+        type: string
+      - description: Counterparty ID
+        in: query
+        name: counterparty_id
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.Payment'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List payments
+      tags:
+      - Payments
+    post:
+      consumes:
+      - application/json
+      description: Create a new payment transaction
+      parameters:
+      - description: Payment data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.Payment'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create payment
+      tags:
+      - Payments
+  /api/payments/{id}:
+    delete:
+      description: Delete payment by ID
+      parameters:
+      - description: Payment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete payment
+      tags:
+      - Payments
+    get:
+      description: Retrieve payment by ID
+      parameters:
+      - description: Payment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Payment'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get payment by ID
+      tags:
+      - Payments
+    put:
+      consumes:
+      - application/json
+      description: Update existing payment
+      parameters:
+      - description: Payment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Payment update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdatePaymentParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Payment'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update payment
+      tags:
+      - Payments
+  /api/projects/:
+    get:
+      description: List projects with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Customer ID
+        in: query
+        name: customer_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.Project'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List projects
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      description: Create a new project
+      parameters:
+      - description: Project data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.Project'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create project
+      tags:
+      - Projects
+  /api/projects/{id}:
+    delete:
+      description: Delete project by ID
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete project
+      tags:
+      - Projects
+    get:
+      description: Get project by ID
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Project'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get project
+      tags:
+      - Projects
+    put:
+      consumes:
+      - application/json
+      description: Update an existing project
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Project update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateProjectParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Project'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update project
+      tags:
+      - Projects
+  /api/projects/{id}/estimates/:
+    get:
+      description: List estimates for a project
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.ProjectEstimate'
+            type: array
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List project estimates
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      description: Create a new estimate for a project
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Estimate data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.ProjectEstimate'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create project estimate
+      tags:
+      - Projects
+  /api/projects/{id}/with-customer:
+    get:
+      description: Get project and customer details
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get project with customer
+      tags:
+      - Projects
+  /api/reports/ap-aging:
+    get:
+      description: Get AP aging report
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: Accounts Payable Aging
+      tags:
+      - Reports
+  /api/reports/ar-aging:
+    get:
+      description: Get AR aging report
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: Accounts Receivable Aging
+      tags:
+      - Reports
+  /api/reports/budget-vs-actual/{projectId}:
+    get:
+      description: Get budget vs actual for a project
+      parameters:
+      - description: Project ID
+        in: path
+        name: projectId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Budget vs Actual by project
+      tags:
+      - Reports
+  /api/reports/project-expense-details:
+    get:
+      description: Get expense details grouped by project
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Project expense details
+      tags:
+      - Reports
+  /api/reports/project-profitability/{projectId}:
+    get:
+      description: Get project profitability
+      parameters:
+      - description: Project ID
+        in: path
+        name: projectId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Project profitability
+      tags:
+      - Reports
+  /api/revenues/:
+    get:
+      description: List revenues with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: string
+      - description: Customer ID
+        in: query
+        name: customer_id
+        type: string
+      - description: Payment status
+        in: query
+        name: payment_status
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/gen.Revenue'
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List revenues
+      tags:
+      - Revenues
+    post:
+      consumes:
+      - application/json
+      description: Create a new revenue record
+      parameters:
+      - description: Revenue data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/gen.Revenue'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create revenue
+      tags:
+      - Revenues
+  /api/revenues/{id}:
+    delete:
+      description: Delete revenue by ID
+      parameters:
+      - description: Revenue ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete revenue
+      tags:
+      - Revenues
+    get:
+      description: Retrieve revenue by ID
+      parameters:
+      - description: Revenue ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Revenue'
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get revenue by ID
+      tags:
+      - Revenues
+    put:
+      consumes:
+      - application/json
+      description: Update existing revenue
+      parameters:
+      - description: Revenue ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Revenue update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/gen.UpdateRevenueParams'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gen.Revenue'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update revenue
+      tags:
+      - Revenues
+  /api/revenues/total-paid/{projectId}:
+    get:
+      description: Get total paid revenue amount by project
+      parameters:
+      - description: Project ID
+        in: path
+        name: projectId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Total paid revenue by project
+      tags:
+      - Revenues
+  /api/revenues/total/{projectId}:
+    get:
+      description: Get total revenue amount by project
+      parameters:
+      - description: Project ID
+        in: path
+        name: projectId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid id
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Total revenue by project
+      tags:
+      - Revenues
+  /api/user-actions/:
+    get:
+      description: List user action logs with filters
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      - description: User ID
+        in: query
+        name: user_id
+        type: string
+      - description: Action type
+        in: query
+        name: action_type
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+        "400":
+          description: Invalid filters
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List user actions
+      tags:
+      - UserActions
+    post:
+      consumes:
+      - application/json
+      description: Create a user action log entry
+      parameters:
+      - description: Action data
+        in: body
+        name: request
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Log user action
+      tags:
+      - UserActions
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate a user and return a JWT token.
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.loginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successful login, returns JWT token
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Invalid credentials
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Failed to generate token
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: User login
+      tags:
+      - Auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user with username, password, email, and role.
+      parameters:
+      - description: Registration data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.registerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User registered successfully
+          schema:
+            $ref: '#/definitions/gen.User'
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: User registration
+      tags:
+      - Auth
+swagger: "2.0"
